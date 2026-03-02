@@ -1,0 +1,104 @@
+[gd_scene load_steps=15 format=3 uid="uid://b03eiivaiv3bo"]
+
+[ext_resource type="Script" path="res://Cenas/inicio_contextual.gd" id="1_8vkuj"]
+[ext_resource type="PackedScene" uid="uid://cn4pmjmo1lis5" path="res://Cenas/player.tscn" id="1_162lr"]
+[ext_resource type="Texture2D" uid="uid://dd5rta66mxy18" path="res://cama-de-ativo-de-moveis-de-pixel-art_735839-122/quarto final.png" id="1_xkgox"]
+[ext_resource type="Texture2D" uid="uid://n32baendmubx" path="res://2 - Capp/cenários/chão base.png" id="2_aw1bm"]
+[ext_resource type="Texture2D" uid="uid://ddn75nst53sp3" path="res://2 - Capp/cenários/inicio .png" id="3_4yuoy"]
+[ext_resource type="Script" path="res://Cenas/porta_frente.gd" id="6_8426p"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v07ah"]
+size = Vector2(3.20244, 3.92982)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oe3r0"]
+size = Vector2(288, 21)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7u6dp"]
+size = Vector2(18.305, 8.50876)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1wy5c"]
+size = Vector2(0.842928, 42)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kvrr0"]
+texture = ExtResource("2_aw1bm")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:0/0/physics_layer_0/angular_velocity = 0.0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bdyln"]
+texture = ExtResource("3_4yuoy")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:0/0/physics_layer_0/angular_velocity = 0.0
+1:0/0 = 0
+1:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+1:0/0/physics_layer_0/angular_velocity = 0.0
+
+[sub_resource type="TileSet" id="TileSet_btyys"]
+physics_layer_0/collision_layer = 1
+terrain_set_0/mode = 0
+terrain_set_0/terrain_0/name = "Terrain 0"
+terrain_set_0/terrain_0/color = Color(0.5, 0.34375, 0.25, 1)
+sources/0 = SubResource("TileSetAtlasSource_kvrr0")
+sources/1 = SubResource("TileSetAtlasSource_bdyln")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5xtgm"]
+size = Vector2(17, 63)
+
+[node name="inicio contextual" type="Node2D"]
+position = Vector2(1, 0)
+script = ExtResource("1_8vkuj")
+
+[node name="chão" type="StaticBody2D" parent="."]
+
+[node name="QuartoFinal" type="Sprite2D" parent="chão"]
+position = Vector2(-171, 577)
+scale = Vector2(0.375, 0.363363)
+texture = ExtResource("1_xkgox")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="chão"]
+position = Vector2(-304.699, 614)
+scale = Vector2(3.559, 3.5625)
+shape = SubResource("RectangleShape2D_v07ah")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="chão"]
+position = Vector2(-171, 660)
+shape = SubResource("RectangleShape2D_oe3r0")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="chão"]
+position = Vector2(-279, 634)
+scale = Vector2(3.559, 3.5625)
+shape = SubResource("RectangleShape2D_7u6dp")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="chão"]
+position = Vector2(-313.5, 574.813)
+scale = Vector2(3.559, 3.5625)
+shape = SubResource("RectangleShape2D_1wy5c")
+
+[node name="player" parent="." instance=ExtResource("1_162lr")]
+position = Vector2(-171, 590)
+scale = Vector2(1.3, 1.3)
+
+[node name="TileMap" type="TileMap" parent="."]
+position = Vector2(127, 354)
+scale = Vector2(0.737994, 0.862162)
+tile_set = SubResource("TileSet_btyys")
+format = 2
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(-171, 594)
+zoom = Vector2(4, 4)
+
+[node name="SpawnFromSala" type="Marker2D" parent="."]
+position = Vector2(-60, 610)
+
+[node name="porta_frente" type="Area2D" parent="."]
+script = ExtResource("6_8426p")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="porta_frente"]
+position = Vector2(-34.5, 615.5)
+shape = SubResource("RectangleShape2D_5xtgm")
+
+[connection signal="body_entered" from="porta_frente" to="porta_frente" method="_on_body_entered"]

@@ -1,0 +1,131 @@
+[gd_scene load_steps=13 format=3 uid="uid://dsrq7hcsyn5v4"]
+
+[ext_resource type="Texture2D" uid="uid://b8wrx0crmasll" path="res://2 - Capp/cenários/sala.png" id="1_0hhjp"]
+[ext_resource type="PackedScene" uid="uid://cn4pmjmo1lis5" path="res://Cenas/player.tscn" id="2_uv475"]
+[ext_resource type="Script" path="res://sala.gd" id="3_aqlk6"]
+[ext_resource type="Script" path="res://porta da sala.gd" id="4_mvguf"]
+[ext_resource type="Script" path="res://porta de casa.gd" id="5_8o308"]
+[ext_resource type="Script" path="res://Carta.gd" id="6_0e6p8"]
+[ext_resource type="Script" path="res://Label.gd" id="7_xlw38"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qh1pf"]
+size = Vector2(288, 21)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dqs3k"]
+size = Vector2(6, 125)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pl3xg"]
+size = Vector2(8.07689, 60.1923)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dbpad"]
+size = Vector2(20, 85)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hbp2p"]
+size = Vector2(124, 53)
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("3_aqlk6")
+
+[node name="chão" type="StaticBody2D" parent="."]
+
+[node name="Sala" type="Sprite2D" parent="chão"]
+position = Vector2(-170, 588)
+scale = Vector2(0.186361, 0.156982)
+texture = ExtResource("1_0hhjp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="chão"]
+position = Vector2(-170, 671)
+shape = SubResource("RectangleShape2D_qh1pf")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="chão"]
+position = Vector2(-317, 605)
+shape = SubResource("RectangleShape2D_dqs3k")
+
+[node name="player" parent="." instance=ExtResource("2_uv475")]
+position = Vector2(-224, 641)
+scale = Vector2(1.3, 1.3)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(-170, 588)
+scale = Vector2(1.3, 1.3)
+zoom = Vector2(4, 4)
+
+[node name="SpawnFromQuarto" type="Marker2D" parent="."]
+position = Vector2(-258, 625)
+
+[node name="porta da sala" type="Area2D" parent="."]
+position = Vector2(-171, 590)
+scale = Vector2(1.3, 1.3)
+script = ExtResource("4_mvguf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="porta da sala"]
+position = Vector2(-112.308, 25.4808)
+shape = SubResource("RectangleShape2D_pl3xg")
+
+[node name="porta de casa" type="Area2D" parent="."]
+position = Vector2(-26, 31)
+script = ExtResource("5_8o308")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="porta de casa"]
+position = Vector2(9, 587)
+shape = SubResource("RectangleShape2D_dbpad")
+
+[node name="SpawnFromFora" type="Marker2D" parent="."]
+position = Vector2(-48, 632)
+
+[node name="Carta" type="Area2D" parent="."]
+position = Vector2(-171, 622)
+script = ExtResource("6_0e6p8")
+
+[node name="Sprite2D" type="Sprite2D" parent="Carta"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Carta"]
+position = Vector2(2, 10.5)
+shape = SubResource("RectangleShape2D_hbp2p")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="CaixaTexto" type="Panel" parent="CanvasLayer"]
+anchors_preset = -1
+anchor_left = -0.194
+anchor_top = 0.86
+anchor_right = -0.1
+anchor_bottom = 0.918
+offset_left = -0.511993
+offset_top = -0.280029
+offset_right = 0.200005
+offset_bottom = 0.135986
+grow_horizontal = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/CaixaTexto"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.221
+anchor_bottom = 0.221
+offset_left = 3.0
+offset_top = -7.398
+offset_right = 105.0
+offset_bottom = 27.602
+script = ExtResource("7_xlw38")
+
+[node name="IndicadorE" type="Label" parent="CanvasLayer"]
+anchors_preset = -1
+anchor_left = -0.147
+anchor_top = 0.977
+anchor_right = -0.147
+anchor_bottom = 0.977
+offset_left = -27.656
+offset_top = -37.096
+offset_right = 85.344
+offset_bottom = 7.90399
+scale = Vector2(0.535, 0.535)
+text = "Pressione [E]
+"
+horizontal_alignment = 1
+autowrap_mode = 2
+uppercase = true
+
+[connection signal="body_entered" from="porta da sala" to="porta da sala" method="_on_body_entered"]
+[connection signal="body_entered" from="porta de casa" to="porta de casa" method="_on_body_entered"]
+[connection signal="body_entered" from="Carta" to="Carta" method="_on_body_entered"]
+[connection signal="body_exited" from="Carta" to="Carta" method="_on_body_exited"]

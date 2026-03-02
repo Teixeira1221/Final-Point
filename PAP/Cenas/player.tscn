@@ -1,0 +1,131 @@
+[gd_scene load_steps=24 format=3 uid="uid://cn4pmjmo1lis5"]
+
+[ext_resource type="Texture2D" uid="uid://cpf3b53gjig6f" path="res://2 - Capp/pontofinal_piscar/pontofinal_piscar0.png" id="1_ealem"]
+[ext_resource type="Script" path="res://Cenas/sprites/player.gd" id="1_rxyb5"]
+[ext_resource type="Texture2D" uid="uid://dkb0pgslrb4bb" path="res://2 - Capp/pontofinal_piscar/pontofinal_piscar1.png" id="3_nciei"]
+[ext_resource type="Texture2D" uid="uid://cgaxakb84134o" path="res://2 - Capp/pontofinal_piscar/pontofinal_piscar2.png" id="4_40mir"]
+[ext_resource type="Texture2D" uid="uid://cvc371hlm7klg" path="res://2 - Capp/pontofinal_andar/pontofinal_andar0.png" id="5_qinud"]
+[ext_resource type="Texture2D" uid="uid://dvy6imjbe3kkl" path="res://2 - Capp/pontofinal_andar/pontofinal_andar1.png" id="6_jip3w"]
+[ext_resource type="Texture2D" uid="uid://brag5r8oh8ei2" path="res://2 - Capp/pontofinal_andar/pontofinal_andar2.png" id="7_bkfh4"]
+[ext_resource type="Texture2D" uid="uid://bx02y432iy0xt" path="res://2 - Capp/pontofinal_andar/pontofinal_andar3.png" id="8_602im"]
+[ext_resource type="Texture2D" uid="uid://bobfxrhrj2ntm" path="res://2 - Capp/pontofinal_andar/pontofinal_andar4.png" id="9_gbj4x"]
+[ext_resource type="Texture2D" uid="uid://w2kundw57m3c" path="res://2 - Capp/pontofinal_andar/pontofinal_andar5.png" id="10_suyj5"]
+[ext_resource type="Texture2D" uid="uid://wknhceqmyd14" path="res://2 - Capp/pontofinal_salto/pontofinal_salto0.png" id="11_hm7wd"]
+[ext_resource type="Texture2D" uid="uid://d04a1sa5d7s5u" path="res://2 - Capp/pontofinal_atack/sprite_ponto.atack0.png" id="12_2giyi"]
+[ext_resource type="Texture2D" uid="uid://dcc4jwjhb1e6a" path="res://2 - Capp/pontofinal_atack/sprite_ponto.atack1.png" id="13_07uql"]
+[ext_resource type="Texture2D" uid="uid://c37lp0nlpf11g" path="res://2 - Capp/pontofinal_atack/sprite_ponto.atack2.png" id="14_bum21"]
+[ext_resource type="Texture2D" uid="uid://n0hkitujxm58" path="res://2 - Capp/pontofinal_atack/sprite_ponto.atack3.png" id="15_vfrly"]
+[ext_resource type="Texture2D" uid="uid://m0l7tcibconf" path="res://2 - Capp/pontofinal_atack/sprite_ponto.atack4.png" id="16_gs1x5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b6muc"]
+size = Vector2(16, 26)
+
+[sub_resource type="Animation" id="Animation_kxn7q"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_ealem")]
+}
+
+[sub_resource type="Animation" id="Animation_gnpj6"]
+resource_name = "andar"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("5_qinud"), ExtResource("6_jip3w"), ExtResource("7_bkfh4"), ExtResource("8_602im"), ExtResource("9_gbj4x"), ExtResource("10_suyj5")]
+}
+
+[sub_resource type="Animation" id="Animation_jji0t"]
+resource_name = "ataque"
+length = 0.5
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("12_2giyi"), ExtResource("1_ealem"), ExtResource("13_07uql"), ExtResource("14_bum21"), ExtResource("15_vfrly"), ExtResource("16_gs1x5")]
+}
+
+[sub_resource type="Animation" id="Animation_vvgkr"]
+resource_name = "pisca"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("1_ealem"), ExtResource("3_nciei"), ExtResource("4_40mir"), ExtResource("1_ealem")]
+}
+
+[sub_resource type="Animation" id="Animation_l8qb8"]
+resource_name = "salto"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0001),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("11_hm7wd"), ExtResource("11_hm7wd")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_445ek"]
+_data = {
+"RESET": SubResource("Animation_kxn7q"),
+"andar": SubResource("Animation_gnpj6"),
+"ataque": SubResource("Animation_jji0t"),
+"pisca": SubResource("Animation_vvgkr"),
+"salto": SubResource("Animation_l8qb8")
+}
+
+[node name="player" type="CharacterBody2D"]
+script = ExtResource("1_rxyb5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1, -1)
+shape = SubResource("RectangleShape2D_b6muc")
+debug_color = Color(0, 0.6, 0.701961, 0.419608)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(1.82228, -2.30642)
+scale = Vector2(1.19738, 1.16249)
+texture = ExtResource("1_ealem")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_445ek")
+}
+speed_scale = 0.832
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
