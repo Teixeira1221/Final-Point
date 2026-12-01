@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FINAL POINT | Official Game</title>
+  <meta name="description" content="Descobre FINAL POINT, uma aventura 2D num mundo onde os sinais de pontuação ganham vida.">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #090909;
+      color: #e8e3df;
+      font-family: Georgia, serif;
+      line-height: 1.7;
+    }
+
+    header {
+      min-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 30px;
+      background:
+        linear-gradient(#090909a8, #090909),
+        radial-gradient(ellipse at center, #541414 0%, #170909 45%, #090909 80%);
+    }
+
+    nav {
+      position: absolute;
+      top: 0;
+      width: 100%;
+      padding: 22px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ffffff15;
+    }
+
+    nav strong {
+      letter-spacing: 4px;
+      color: #d7b6a5;
+    }
+
+    nav a {
+      color: #c9c1bb;
+      text-decoration: none;
+      margin-left: 22px;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: #c34b4b;
+    }
+
+    .eyebrow {
+      color: #b94a4a;
+      letter-spacing: 6px;
+      font-size: 12px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(55px, 12vw, 115px);
+      letter-spacing: 10px;
+      color: #eee5dc;
+      text-shadow: 0 0 35px #9b252555;
+      line-height: 1.1;
+    }
+
+    .subtitle {
+      color: #b9aaa0;
+      letter-spacing: 4px;
+      margin: 25px 0 35px;
+      font-size: 13px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 14px 32px;
+      background: #8d2929;
+      color: white;
+      text-decoration: none;
+      letter-spacing: 2px;
+      border: 1px solid #b94a4a;
+      transition: 0.3s;
+    }
+
+    .button:hover {
+      background: #b43b3b;
+      transform: translateY(-3px);
+    }
+
+    section {
+      max-width: 1000px;
+      margin: auto;
+      padding: 100px 25px;
+      text-align: center;
+    }
+
+    h2 {
+      font-size: 32px;
+      letter-spacing: 5px;
+      margin-bottom: 30px;
+      color: #d9b8a8;
+    }
+
+    .line {
+      width: 55px;
+      height: 2px;
+      background: #a63838;
+      margin: 0 auto 35px;
+    }
+
+    section p {
+      max-width: 720px;
+      margin: auto;
+      color: #bdb5af;
+      font-size: 17px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 45px;
+    }
+
+    .feature {
+      border: 1px solid #ffffff20;
+      background: #111111;
+      padding: 30px 20px;
+    }
+
+    .feature h3 {
+      color: #c78d7d;
+      margin-bottom: 12px;
+    }
+
+    .feature p {
+      font-size: 14px;
+    }
+
+    .download {
+      background: linear-gradient(180deg, #160909, #090909);
+      border-top: 1px solid #ffffff12;
+      border-bottom: 1px solid #ffffff12;
+    }
+
+    footer {
+      text-align: center;
+      padding: 35px 20px;
+      color: #756d68;
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      nav {
+        padding: 18px;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      nav a {
+        margin: 0 7px;
+        font-size: 12px;
+      }
+
+      h1 {
+        letter-spacing: 4px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <nav>
+      <strong>FINAL POINT</strong>
+      <div>
+        <a href="#story">HISTÓRIA</a>
+        <a href="#gameplay">JOGO</a>
+        <a href="#download">DOWNLOAD</a>
+      </div>
+    </nav>
+
+    <div class="eyebrow">AN ORIGINAL 2D ADVENTURE</div>
+    <h1>FINAL POINT</h1>
+    <div class="subtitle">EVERY ENDING HAS A BEGINNING.</div>
+    <a class="button" href="#download">DISCOVER THE GAME</a>
+  </header>
+
+  <section id="story">
+    <h2>THE STORY</h2>
+    <div class="line"></div>
+    <p>
+      Num mundo onde as letras e os sinais de pontuação ganham vida,
+      uma história de aventura, mistério e coragem está prestes a começar.
+
+      Acompanha o Ponto Final numa jornada por um mundo cheio de
+      perigos, inimigos e segredos por descobrir.
+    </p>
+  </section>
+
+  <section id="gameplay">
+    <h2>THE EXPERIENCE</h2>
+    <div class="line"></div>
+
+    <div class="features">
+      <div class="feature">
+        <h3>EXPLORATION</h3>
+        <p>Descobre diferentes cenários e explora um mundo misterioso.</p>
+      </div>
+
+      <div class="feature">
+        <h3>COMBAT</h3>
+        <p>Enfrenta inimigos e bosses durante a tua aventura.</p>
+      </div>
+
+      <div class="feature">
+        <h3>SURVIVAL</h3>
+        <p>Esquiva-te dos ataques e utiliza a cura para sobreviver.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="download" id="download">
+    <h2>YOUR ADVENTURE BEGINS</h2>
+    <div class="line"></div>
+    <p>FINAL POINT está disponível para Windows.</p>
+    <br>
+    <a class="button"
+       href="https://github.com/Teixeira1221/Final-Point/releases/latest">
+       DOWNLOAD FINAL POINT
+    </a>
+    <p style="margin-top:20px;font-size:13px;">
+      Version 1.0.0 · Windows
+    </p>
+  </section>
+
+  <footer>
+    FINAL POINT © 2026 · Developed as a PAP project.
+  </footer>
+
+</body>
+</html>
