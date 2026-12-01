@@ -88,8 +88,8 @@ tile_set = SubResource("TileSet_btyys")
 format = 2
 
 [node name="Camera2D" type="Camera2D" parent="."]
-position = Vector2(-171, 594)
-zoom = Vector2(4, 4)
+position = Vector2(-171, 580)
+zoom = Vector2(4.45, 4.04)
 
 [node name="SpawnFromSala" type="Marker2D" parent="."]
 position = Vector2(-60, 610)

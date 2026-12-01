@@ -1,0 +1,44 @@
+[gd_scene load_steps=3 format=3 uid="uid://boss_true_scene"]
+
+[ext_resource type="Script" path="res://entities/boss_final_true/boss_final_true.gd" id="1_true"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurtbox"]
+size = Vector2(80, 100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_basic"]
+size = Vector2(100, 80)
+
+[node name="BossFinalTrue" type="CharacterBody2D"]
+script = ExtResource("1_true")
+collision_layer = 4
+collision_mask = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("RectangleShape2D_hurtbox")
+
+[node name="BasicHit" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BasicHit"]
+shape = SubResource("RectangleShape2D_basic")
+
+[node name="ChargeHit" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="ChargeHit"]
+shape = SubResource("RectangleShape2D_basic")
+
+[node name="UltimateHit" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="UltimateHit"]
+shape = SubResource("RectangleShape2D_basic")

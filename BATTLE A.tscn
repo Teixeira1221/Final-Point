@@ -1,0 +1,65 @@
+[gd_scene load_steps=8 format=3 uid="uid://b0phykkxpwnys"]
+
+[ext_resource type="Script" path="res://scenes/battle_arena_a.gd" id="1_arena"]
+[ext_resource type="Texture2D" uid="uid://c0lqxlo2rksa" path="res://ChatGPT Image 16_03_2026, 09_57_01.png" id="1_vnv88"]
+[ext_resource type="PackedScene" uid="uid://cn4pmjmo1lis5" path="res://Cenas/player.tscn" id="2_hj6n7"]
+[ext_resource type="PackedScene" uid="uid://c043dpd1npv0k" path="res://entities/boss_a/boss_a.tscn" id="3_boss"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t5p3u"]
+size = Vector2(553, 8.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v0wdp"]
+size = Vector2(45, 88)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1cref"]
+size = Vector2(62, 91)
+
+[node name="BattleArenaA" type="Node2D"]
+script = ExtResource("1_arena")
+
+[node name="chão" type="StaticBody2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="chão"]
+position = Vector2(-47.3047, 605.5)
+scale = Vector2(0.368886, 0.30957)
+texture = ExtResource("1_vnv88")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="chão"]
+position = Vector2(-47.5, 660)
+shape = SubResource("RectangleShape2D_t5p3u")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="chão"]
+position = Vector2(-350, 618)
+shape = SubResource("RectangleShape2D_v0wdp")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="chão"]
+position = Vector2(252, 609)
+shape = SubResource("RectangleShape2D_1cref")
+
+[node name="player" parent="." instance=ExtResource("2_hj6n7")]
+position = Vector2(-186, 640)
+scale = Vector2(1.3, 1.3)
+
+[node name="BossA" parent="." instance=ExtResource("3_boss")]
+position = Vector2(52, 642)
+
+[node name="SpawnSavePoint" type="Marker2D" parent="."]
+position = Vector2(-106, 640)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(-47, 608)
+zoom = Vector2(2.04, 2.04)
+
+[node name="BackArea" type="Area2D" parent="."]
+position = Vector2(300, 640)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BackArea"]
+position = Vector2(-61, -28)
+shape = SubResource("RectangleShape2D_v0wdp")
+
+[node name="BackToHomeArea" type="Area2D" parent="."]
+position = Vector2(-300, 640)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="BackToHomeArea"]
+position = Vector2(-35, -16)
+shape = SubResource("RectangleShape2D_v0wdp")

@@ -1,14 +1,20 @@
-[gd_scene load_steps=14 format=3 uid="uid://c3coslje22xy4"]
+[gd_scene format=3 uid="uid://c3coslje22xy4"]
 
-[ext_resource type="Script" path="res://fora de casa.gd" id="1_ptftu"]
+[ext_resource type="Script" uid="uid://rxekxe6rgf2v" path="res://fora de casa.gd" id="1_ptftu"]
 [ext_resource type="Texture2D" uid="uid://1oxb4mxrm4we" path="res://ChatGPT Image 24_02_2026, 11_01_54.png" id="1_qleyi"]
 [ext_resource type="PackedScene" uid="uid://cn4pmjmo1lis5" path="res://Cenas/player.tscn" id="2_l68cs"]
-[ext_resource type="Script" path="res://porta para casa.gd" id="3_3tdni"]
+[ext_resource type="Script" uid="uid://dli8und7ouwwv" path="res://porta para casa.gd" id="3_3tdni"]
+[ext_resource type="Script" uid="uid://dd4cv0jrp6ttt" path="res://SubirForaDeCasa.gd" id="4_9w1e0"]
+[ext_resource type="Texture2D" uid="uid://wprt5pri3lv7" path="res://pau 1.png" id="5_0uj8c"]
+[ext_resource type="Texture2D" uid="uid://cm861h77sjff0" path="res://pau 2.png" id="6_1jt4u"]
+[ext_resource type="Texture2D" uid="uid://cjpmhqsjcletu" path="res://pau 3.png" id="7_epkwf"]
+[ext_resource type="Texture2D" uid="uid://btc4cbnqerey6" path="res://pau 4.png" id="8_o8w5l"]
+[ext_resource type="Script" uid="uid://cegmg5r1dx0co" path="res://interact/boss_gate.gd" id="9_gate"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_enmlo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bqvgw"]
-size = Vector2(265, 20)
+size = Vector2(496.5, 20)
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_4cgbr"]
 a = Vector2(157, -61)
@@ -28,69 +34,125 @@ a = Vector2(497, -5)
 b = Vector2(0, 9)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aqaap"]
-size = Vector2(39.75, 122)
+size = Vector2(96, 171)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_boss_gate"]
+size = Vector2(72, 120)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_24b8x"]
 size = Vector2(58.5, 224.5)
 
-[node name="Node2D" type="Node2D"]
+[node name="Node2D2" type="Node2D" unique_id=660572311]
 position = Vector2(171, 314)
 script = ExtResource("1_ptftu")
 
-[node name="chão" type="StaticBody2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1273282982]
+z_index = 15
+position = Vector2(423, 328)
+texture = ExtResource("5_0uj8c")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=674175611]
+z_index = 15
+position = Vector2(563, 303)
+texture = ExtResource("6_1jt4u")
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=1308792713]
+z_index = 15
+position = Vector2(711, 312)
+texture = ExtResource("7_epkwf")
+
+[node name="Sprite2D4" type="Sprite2D" parent="." unique_id=1963642005]
+z_index = 15
+position = Vector2(849, 341)
+texture = ExtResource("8_o8w5l")
+
+[node name="chão" type="StaticBody2D" parent="." unique_id=1263094235]
 position = Vector2(-176, -319)
 physics_material_override = SubResource("PhysicsMaterial_enmlo")
 
-[node name="fundo fora de casa" type="Sprite2D" parent="chão"]
+[node name="fundo fora de casa" type="Sprite2D" parent="chão" unique_id=270148000]
 position = Vector2(775, 521)
 texture = ExtResource("1_qleyi")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="chão"]
-position = Vector2(445, 730)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="chão" unique_id=2107746429]
+position = Vector2(329.25, 730)
 shape = SubResource("RectangleShape2D_bqvgw")
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="chão"]
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="chão" unique_id=901741604]
 position = Vector2(428, 723)
 shape = SubResource("SegmentShape2D_4cgbr")
 
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="chão"]
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="chão" unique_id=2141839944]
 position = Vector2(583, 653)
 shape = SubResource("SegmentShape2D_5ohe6")
 
-[node name="CollisionShape2D4" type="CollisionShape2D" parent="chão"]
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="chão" unique_id=2422414]
 position = Vector2(747, 634)
 shape = SubResource("SegmentShape2D_5dc68")
 
-[node name="CollisionShape2D5" type="CollisionShape2D" parent="chão"]
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="chão" unique_id=986462367]
 position = Vector2(889, 630)
 shape = SubResource("SegmentShape2D_n6e5c")
 
-[node name="CollisionShape2D6" type="CollisionShape2D" parent="chão"]
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="chão" unique_id=1171134005]
 position = Vector2(1046, 675)
 shape = SubResource("SegmentShape2D_tsgs2")
 
-[node name="CollisionShape2D7" type="CollisionShape2D" parent="chão"]
-position = Vector2(1556, 607)
+[node name="CollisionShapebossfight" type="CollisionShape2D" parent="chão" unique_id=2138809933]
+position = Vector2(1499, 604)
 shape = SubResource("RectangleShape2D_aqaap")
 
-[node name="player" parent="." instance=ExtResource("2_l68cs")]
+[node name="player" parent="." unique_id=993802601 instance=ExtResource("2_l68cs")]
 position = Vector2(189, 361)
 scale = Vector2(2.5, 2.5)
 speed = 170.0
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1179966779]
 position = Vector2(595, 201)
 scale = Vector2(1.3, 1.3)
-zoom = Vector2(0.75, 0.636)
+zoom = Vector2(0.835, 0.721)
 
-[node name="SpawnFromSala" type="Marker2D" parent="."]
+[node name="SpawnFromSala" type="Marker2D" parent="." unique_id=1603491994]
 position = Vector2(196, 363)
 
-[node name="porta para casa" type="Area2D" parent="."]
+[node name="SpawnFromA" type="Marker2D" parent="." unique_id=1821448040]
+position = Vector2(945, 332)
+
+[node name="SpawnBeforeBoss" type="Marker2D" parent="." unique_id=25449609]
+position = Vector2(900, 332)
+
+[node name="SpawnFromArena" type="Marker2D" parent="." unique_id=1923931402]
+position = Vector2(1117, 269)
+
+[node name="BossGate" type="Area2D" parent="." unique_id=758073560]
+position = Vector2(900, 320)
+collision_layer = 0
+script = ExtResource("9_gate")
+
+[node name="CollisionShape2D_gate" type="CollisionShape2D" parent="BossGate" unique_id=619044582]
+position = Vector2(406, -29)
+shape = SubResource("RectangleShape2D_boss_gate")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1205026173]
+
+[node name="IndicadorSubir" type="Panel" parent="CanvasLayer" unique_id=134426888]
+visible = false
+custom_minimum_size = Vector2(160, 36)
+
+[node name="porta para casa" type="Area2D" parent="." unique_id=57681134]
+position = Vector2(-20, -2)
 script = ExtResource("3_3tdni")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="porta para casa"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="porta para casa" unique_id=949289068]
 position = Vector2(107, 293)
 shape = SubResource("RectangleShape2D_24b8x")
+
+[node name="Subir" type="Area2D" parent="." unique_id=705686104]
+position = Vector2(613, 218)
+script = ExtResource("4_9w1e0")
+
+[node name="CollisionShape2D8aef" type="CollisionShape2D" parent="Subir" unique_id=1646380600]
+position = Vector2(417, 46)
+shape = SubResource("RectangleShape2D_aqaap")
 
 [connection signal="body_entered" from="porta para casa" to="porta para casa" method="_on_body_entered"]

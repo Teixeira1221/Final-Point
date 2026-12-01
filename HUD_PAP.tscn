@@ -1,0 +1,328 @@
+[gd_scene load_steps=10 format=3 uid="uid://bxv6pjppo1p6u"]
+
+[ext_resource type="Script" path="res://HUD_PAP.gd" id="1_2r0x5"]
+[ext_resource type="Script" path="res://ui/inventory_slot_drag.gd" id="2_drag"]
+[ext_resource type="Texture2D" uid="uid://bp3ghnjxumynb" path="res://punho.png" id="2_f0ewb"]
+[ext_resource type="Texture2D" uid="uid://kjk1moes8uyv" path="res://ChatGPT Image 6_03_2026, 13_01_50.png" id="2_xi5rc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_health_bg"]
+bg_color = Color(0.3, 0.1, 0.1, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.6, 0.2, 0.2, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_health_fill"]
+bg_color = Color(0.9, 0.3, 0.2, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.5, 0.4, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_stamina_bg"]
+bg_color = Color(0.1, 0.3, 0.1, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.2, 0.6, 0.2, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_stamina_fill"]
+bg_color = Color(0.2, 0.9, 0.3, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4, 1, 0.5, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_inv"]
+content_margin_left = 10.0
+content_margin_top = 28.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.06, 0.05, 0.05, 0.82)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.55, 0.48, 0.32, 0.9)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_2r0x5")
+empty_slot_texture = ExtResource("2_xi5rc")
+fist_texture = ExtResource("2_f0ewb")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MessageBanner" type="Panel" parent="Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 80.0
+offset_top = 36.0
+offset_right = -80.0
+offset_bottom = 120.0
+grow_horizontal = 2
+
+[node name="MessageLabel" type="Label" parent="Root/MessageBanner"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = -16.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.95, 0.9, 0.75, 1)
+theme_override_font_sizes/font_size = 16
+text = "..."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="StatusContainer" type="HBoxContainer" parent="Root"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 344.0
+offset_bottom = 144.0
+theme_override_constants/separation = 16
+
+[node name="Portrait" type="ColorRect" parent="Root/StatusContainer"]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+color = Color(0, 0, 0, 0.4)
+
+[node name="Bars" type="VBoxContainer" parent="Root/StatusContainer"]
+custom_minimum_size = Vector2(200, 96)
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HealthBar" type="Panel" parent="Root/StatusContainer/Bars"]
+custom_minimum_size = Vector2(200, 24)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_health_bg")
+
+[node name="HealthFill" type="Panel" parent="Root/StatusContainer/Bars/HealthBar"]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 197.0
+offset_bottom = -3.0
+grow_vertical = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_health_fill")
+
+[node name="HealthLabel" type="Label" parent="Root/StatusContainer/Bars/HealthBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = -8.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 11
+text = "HP: 100/100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StaminaBar" type="Panel" parent="Root/StatusContainer/Bars"]
+custom_minimum_size = Vector2(200, 24)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_stamina_bg")
+
+[node name="StaminaFill" type="Panel" parent="Root/StatusContainer/Bars/StaminaBar"]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 197.0
+offset_bottom = -3.0
+grow_vertical = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_stamina_fill")
+
+[node name="StaminaLabel" type="Label" parent="Root/StatusContainer/Bars/StaminaBar"]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = -8.0
+offset_bottom = -4.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 11
+text = "ST: 100/100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BossHUD" type="Control" parent="Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -220.0
+offset_top = -108.0
+offset_right = 220.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="BossName" type="Label" parent="Root/BossHUD"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 28.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.9, 0.35, 0.35, 1)
+theme_override_font_sizes/font_size = 20
+text = "A"
+horizontal_alignment = 1
+
+[node name="BossBar" type="Control" parent="Root/BossHUD"]
+custom_minimum_size = Vector2(440, 28)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -36.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="BossBarBg" type="ColorRect" parent="Root/BossHUD/BossBar"]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.08, 0.02, 0.02, 0.92)
+
+[node name="BossBarFill" type="ColorRect" parent="Root/BossHUD/BossBar"]
+layout_mode = 0
+anchor_bottom = 1.0
+offset_right = 440.0
+color = Color(0.85, 0.05, 0.05, 0.95)
+
+[node name="InventoryContainer" type="Control" parent="Root"]
+custom_minimum_size = Vector2(228, 232)
+anchors_preset = 0
+offset_left = 20.0
+offset_top = 152.0
+offset_right = 248.0
+offset_bottom = 384.0
+mouse_filter = 1
+
+[node name="InventoryFrame" type="Panel" parent="Root/InventoryContainer"]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_inv")
+
+[node name="InventoryTitle" type="Label" parent="Root/InventoryContainer"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 6.0
+offset_right = 200.0
+offset_bottom = 26.0
+theme_override_colors/font_color = Color(0.88, 0.78, 0.52, 1)
+theme_override_font_sizes/font_size = 14
+text = "INVENTORY"
+
+[node name="SlotMask" type="TextureRect" parent="Root/InventoryContainer"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_left = 7.0
+offset_top = 93.0
+offset_right = 72.0
+offset_bottom = 157.0
+mouse_filter = 0
+expand_mode = 1
+stretch_mode = 4
+script = ExtResource("2_drag")
+slot_key = "mask"
+
+[node name="SlotConsumable" type="TextureRect" parent="Root/InventoryContainer"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_left = 82.0
+offset_top = 26.0
+offset_right = 149.0
+offset_bottom = 90.0
+mouse_filter = 0
+expand_mode = 1
+stretch_mode = 4
+script = ExtResource("2_drag")
+slot_key = "consumable"
+
+[node name="SlotPotion" type="TextureRect" parent="Root/InventoryContainer"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_left = 80.0
+offset_top = 163.0
+offset_right = 147.0
+offset_bottom = 227.0
+mouse_filter = 0
+expand_mode = 1
+stretch_mode = 4
+script = ExtResource("2_drag")
+slot_key = "potion"
+
+[node name="SlotWeapon" type="TextureRect" parent="Root/InventoryContainer"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_left = 155.0
+offset_top = 95.0
+offset_right = 223.0
+offset_bottom = 159.0
+mouse_filter = 0
+expand_mode = 1
+stretch_mode = 4
+script = ExtResource("2_drag")
+
+[node name="Sprite2D" type="Sprite2D" parent="Root/InventoryContainer"]
+position = Vector2(189, 126)
+scale = Vector2(0.0654297, 0.0625)
+texture = ExtResource("2_f0ewb")

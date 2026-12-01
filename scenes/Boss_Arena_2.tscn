@@ -1,0 +1,65 @@
+[gd_scene load_steps=9 format=3 uid="uid://bvxqy1n8k2r5"]
+
+[ext_resource type="Script" path="res://scenes/boss_arena_2.gd" id="1_arena2"]
+[ext_resource type="PackedScene" uid="uid://cn4pmjmo1lis5" path="res://Cenas/player.tscn" id="2_player"]
+[ext_resource type="Texture2D" uid="uid://djq1egbjb5a7v" path="res://ChatGPT Image 9_04_2026, 22_50_07.png" id="2_trd40"]
+[ext_resource type="PackedScene" uid="uid://0xmhfb4s71vp" path="res://entities/boss_T/Boss_B.tscn" id="3_boss_b"]
+[ext_resource type="Script" path="res://entities/boss_T/Boss_T.gd" id="5_ti4ao"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(576, 50)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2o8mn"]
+size = Vector2(20, 166)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2"]
+size = Vector2(51, 100)
+
+[node name="Boss_Arena_2" type="Node2D"]
+script = ExtResource("1_arena2")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(284, 240)
+scale = Vector2(0.368886, 0.310547)
+texture = ExtResource("2_trd40")
+
+[node name="BossT" parent="." instance=ExtResource("3_boss_b")]
+position = Vector2(280, 182)
+script = ExtResource("5_ti4ao")
+max_hp = 300
+move_speed = 70.0
+dash_speed = 300.0
+damage_basic = 8
+damage_dash = 12
+damage_ultimate = 20
+
+[node name="player" parent="." instance=ExtResource("2_player")]
+position = Vector2(46, 233)
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(0, 400)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+position = Vector2(289, -131)
+shape = SubResource("RectangleShape2D_1")
+
+[node name="CollisionShape2D2das" type="CollisionShape2D" parent="Ground"]
+position = Vector2(-3, -236)
+shape = SubResource("RectangleShape2D_2o8mn")
+
+[node name="ExitArea" type="Area2D" parent="."]
+position = Vector2(800, 300)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="ExitArea"]
+position = Vector2(-246.5, -107)
+shape = SubResource("RectangleShape2D_2")
+
+[node name="SpawnSavePoint" type="Marker2D" parent="."]
+position = Vector2(46, 233)
+
+[node name="SpawnFromForest" type="Marker2D" parent="."]
+position = Vector2(100, 300)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(282, 240)
+zoom = Vector2(2.04, 2.04)

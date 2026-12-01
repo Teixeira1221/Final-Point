@@ -1,0 +1,93 @@
+[gd_scene load_steps=13 format=3 uid="uid://bvxqy1n8k2r6"]
+
+[ext_resource type="Script" path="res://scenes/rock_area.gd" id="1_rock"]
+[ext_resource type="PackedScene" uid="uid://cn4pmjmo1lis5" path="res://Cenas/player.tscn" id="2_player"]
+[ext_resource type="Texture2D" uid="uid://c0xsfb2ha5b2h" path="res://ChatGPT Image 11_04_2026, 12_30_42.png" id="2_qawk1"]
+[ext_resource type="Script" path="res://scenes/rock_interactable.gd" id="3_rockint"]
+[ext_resource type="Texture2D" uid="uid://mapfq842soka" path="res://ChatGPT_Image_11_05_2026__10_48_45-removebg-preview.png" id="5_s4im7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(322, 18)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_4wk06"]
+a = Vector2(-48.5, 5.5)
+b = Vector2(-18.5, -4.5)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_dcabr"]
+a = Vector2(31, 2)
+b = Vector2(-10, 11)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_njjsh"]
+a = Vector2(26, 7)
+b = Vector2(-13, 13)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1erei"]
+size = Vector2(33, 86)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1rrrl"]
+size = Vector2(20, 103)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2"]
+size = Vector2(9.5, 10.5)
+
+[node name="Rock_Area" type="Node2D"]
+script = ExtResource("1_rock")
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(0, 400)
+
+[node name="Sprite2D" type="Sprite2D" parent="Ground"]
+position = Vector2(192.16, -167.5)
+scale = Vector2(0.248906, 0.194336)
+texture = ExtResource("2_qawk1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+position = Vector2(161, -142)
+shape = SubResource("RectangleShape2D_1")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Ground"]
+position = Vector2(327.5, -165.5)
+shape = SubResource("SegmentShape2D_4wk06")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Ground"]
+position = Vector2(254, -164)
+shape = SubResource("SegmentShape2D_dcabr")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Ground"]
+position = Vector2(227, -162)
+shape = SubResource("SegmentShape2D_njjsh")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="Ground"]
+position = Vector2(325.5, -185)
+shape = SubResource("RectangleShape2D_1erei")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="Ground"]
+position = Vector2(-7, -202)
+shape = SubResource("RectangleShape2D_1rrrl")
+
+[node name="ExitArea" type="Area2D" parent="."]
+position = Vector2(800, 300)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="ExitArea"]
+position = Vector2(-494, -86)
+shape = SubResource("RectangleShape2D_2")
+
+[node name="InteractiveRock" type="Area2D" parent="."]
+position = Vector2(397, 299)
+script = ExtResource("3_rockint")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="InteractiveRock"]
+position = Vector2(-243, -71)
+polygon = PackedVector2Array(-20, -18, 8, -22, 22, -14, 26, 2, 18, 16, -4, 20, -24, 10)
+
+[node name="Sprite2D" type="Sprite2D" parent="InteractiveRock"]
+position = Vector2(-241, -95)
+scale = Vector2(0.122, 0.132)
+texture = ExtResource("5_s4im7")
+
+[node name="player" parent="." instance=ExtResource("2_player")]
+position = Vector2(47, 236)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(188, 228)
+zoom = Vector2(3.068, 3.4)

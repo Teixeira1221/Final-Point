@@ -23,7 +23,7 @@ size = Vector2(20, 85)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hbp2p"]
 size = Vector2(124, 53)
 
-[node name="Node2D" type="Node2D"]
+[node name="Node2D2" type="Node2D"]
 script = ExtResource("3_aqlk6")
 
 [node name="chão" type="StaticBody2D" parent="."]
@@ -34,7 +34,7 @@ scale = Vector2(0.186361, 0.156982)
 texture = ExtResource("1_0hhjp")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="chão"]
-position = Vector2(-170, 671)
+position = Vector2(-170, 665)
 shape = SubResource("RectangleShape2D_qh1pf")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="chão"]
@@ -42,13 +42,13 @@ position = Vector2(-317, 605)
 shape = SubResource("RectangleShape2D_dqs3k")
 
 [node name="player" parent="." instance=ExtResource("2_uv475")]
-position = Vector2(-224, 641)
+position = Vector2(-278, 635)
 scale = Vector2(1.3, 1.3)
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(-170, 588)
 scale = Vector2(1.3, 1.3)
-zoom = Vector2(4, 4)
+zoom = Vector2(4.465, 4.485)
 
 [node name="SpawnFromQuarto" type="Marker2D" parent="."]
 position = Vector2(-258, 625)
@@ -80,52 +80,38 @@ script = ExtResource("6_0e6p8")
 [node name="Sprite2D" type="Sprite2D" parent="Carta"]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Carta"]
-position = Vector2(2, 10.5)
+position = Vector2(5, 9)
 shape = SubResource("RectangleShape2D_hbp2p")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="CaixaTexto" type="Panel" parent="CanvasLayer"]
+visible = false
 anchors_preset = -1
-anchor_left = -0.194
-anchor_top = 0.86
-anchor_right = -0.1
-anchor_bottom = 0.918
-offset_left = -0.511993
-offset_top = -0.280029
-offset_right = 0.200005
-offset_bottom = 0.135986
+anchor_left = 0.16
+anchor_top = 0.21
+anchor_right = 0.84
+anchor_bottom = 0.79
 grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Label" type="Label" parent="CanvasLayer/CaixaTexto"]
 layout_mode = 1
-anchors_preset = -1
-anchor_top = 0.221
-anchor_bottom = 0.221
-offset_left = 3.0
-offset_top = -7.398
-offset_right = 105.0
-offset_bottom = 27.602
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+autowrap_mode = 3
 script = ExtResource("7_xlw38")
 
-[node name="IndicadorE" type="Label" parent="CanvasLayer"]
-anchors_preset = -1
-anchor_left = -0.147
-anchor_top = 0.977
-anchor_right = -0.147
-anchor_bottom = 0.977
-offset_left = -27.656
-offset_top = -37.096
-offset_right = 85.344
-offset_bottom = 7.90399
-scale = Vector2(0.535, 0.535)
-text = "Pressione [E]
-"
-horizontal_alignment = 1
-autowrap_mode = 2
-uppercase = true
+[node name="IndicadorE" type="Panel" parent="CanvasLayer"]
+visible = false
+custom_minimum_size = Vector2(160, 36)
 
 [connection signal="body_entered" from="porta da sala" to="porta da sala" method="_on_body_entered"]
 [connection signal="body_entered" from="porta de casa" to="porta de casa" method="_on_body_entered"]
-[connection signal="body_entered" from="Carta" to="Carta" method="_on_body_entered"]
-[connection signal="body_exited" from="Carta" to="Carta" method="_on_body_exited"]

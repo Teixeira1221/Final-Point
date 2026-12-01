@@ -1,0 +1,84 @@
+[gd_scene load_steps=8 format=3 uid="uid://bvxqy1n8k2r4"]
+
+[ext_resource type="Script" path="res://scenes/forest_area.gd" id="1_forest"]
+[ext_resource type="Texture2D" uid="uid://d304l5qw8gm5r" path="res://scenes/ChatGPT Image 9_04_2026, 13_58_53.png" id="2_50f2h"]
+[ext_resource type="PackedScene" uid="uid://cn4pmjmo1lis5" path="res://Cenas/player.tscn" id="2_player"]
+[ext_resource type="Script" path="res://entities/PaperItem.gd" id="3_paper"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(350, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gpnmd"]
+size = Vector2(37, 77)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2"]
+size = Vector2(17.75, 55.375)
+
+[node name="Forest_Area" type="Node2D"]
+script = ExtResource("1_forest")
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(0, 400)
+
+[node name="Sprite2D" type="Sprite2D" parent="Ground"]
+position = Vector2(173.5, -65.625)
+scale = Vector2(0.228516, 0.18042)
+texture = ExtResource("2_50f2h")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+position = Vector2(173, 2)
+shape = SubResource("RectangleShape2D_1")
+
+[node name="as" type="CollisionShape2D" parent="Ground"]
+position = Vector2(361, -46.5)
+shape = SubResource("RectangleShape2D_gpnmd")
+
+[node name="player" parent="." instance=ExtResource("2_player")]
+position = Vector2(15, 375)
+
+[node name="ExitArea" type="Area2D" parent="."]
+position = Vector2(858, 299)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="ExitArea"]
+position = Vector2(-519, 63)
+shape = SubResource("RectangleShape2D_2")
+
+[node name="BackArea" type="Area2D" parent="."]
+position = Vector2(17, 376)
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="BackArea"]
+position = Vector2(-23, -10)
+shape = SubResource("RectangleShape2D_2")
+
+[node name="Paper1" type="Node2D" parent="."]
+position = Vector2(80, 379)
+script = ExtResource("3_paper")
+story_text = "Impressionante… estás mais forte — logo tu? Sempre menosprezado. Afinal até temos algo em comum."
+
+[node name="Paper2" type="Node2D" parent="."]
+position = Vector2(147, 383)
+script = ExtResource("3_paper")
+story_text = "Sabes o quão mau é esquecerem-se de ti… não darem valor à tua existência… nem para ser usado sirvo… SABES O QUE É ISSO?!"
+paper_id = "paper_002"
+
+[node name="Paper3" type="Node2D" parent="."]
+position = Vector2(228, 378)
+script = ExtResource("3_paper")
+story_text = "Para ti é fácil: o preferido da família, o automático…"
+paper_id = "paper_003"
+
+[node name="Paper4" type="Node2D" parent="."]
+position = Vector2(280, 384)
+script = ExtResource("3_paper")
+story_text = "Mas duvido que consigas passar pelo T. Digamos que ele é meio que… anabólico."
+paper_id = "paper_004"
+
+[node name="RightArea" type="Area2D" parent="."]
+position = Vector2(900, 300)
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="RightArea"]
+shape = SubResource("RectangleShape2D_2")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(173, 336)
+zoom = Vector2(3.303, 3.66)

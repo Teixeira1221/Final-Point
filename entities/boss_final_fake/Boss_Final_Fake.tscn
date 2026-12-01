@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3 uid="uid://boss_fake_scene"]
+
+[ext_resource type="Script" path="res://entities/boss_final_fake/boss_final_fake.gd" id="1_fake"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurtbox"]
+size = Vector2(60, 80)
+
+[node name="BossFinalFake" type="CharacterBody2D"]
+script = ExtResource("1_fake")
+collision_layer = 4
+collision_mask = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("RectangleShape2D_hurtbox")

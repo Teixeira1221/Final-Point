@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3 uid="uid://cn4pmjmo1lis5"]
+[gd_scene load_steps=26 format=3 uid="uid://cn4pmjmo1lis5"]
 
 [ext_resource type="Texture2D" uid="uid://cpf3b53gjig6f" path="res://2 - Capp/pontofinal_piscar/pontofinal_piscar0.png" id="1_ealem"]
 [ext_resource type="Script" path="res://Cenas/sprites/player.gd" id="1_rxyb5"]
@@ -109,7 +109,15 @@ _data = {
 "salto": SubResource("Animation_l8qb8")
 }
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_atk"]
+size = Vector2(30, 26)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
+size = Vector2(16, 28)
+
 [node name="player" type="CharacterBody2D"]
+collision_layer = 1
+collision_mask = 3
 script = ExtResource("1_rxyb5")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
@@ -127,5 +135,27 @@ libraries = {
 "": SubResource("AnimationLibrary_445ek")
 }
 speed_scale = 0.832
+
+[node name="AttackHitbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 8
+monitoring = false
+
+[node name="CollisionShape2D_atk" type="CollisionShape2D" parent="AttackHitbox"]
+position = Vector2(16, -4)
+shape = SubResource("RectangleShape2D_atk")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape2D_hurt" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(1, -1)
+shape = SubResource("RectangleShape2D_hurt")
+
+[node name="DodgeFX" type="Polygon2D" parent="."]
+visible = false
+color = Color(0.35, 0.85, 1, 0.4)
+polygon = PackedVector2Array(-24, 6, 28, 6, 24, -12, -20, -12)
 
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

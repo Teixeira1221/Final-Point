@@ -1,0 +1,39 @@
+[gd_scene load_steps=5 format=3 uid="uid://bvxqy1n8k2r7"]
+
+[ext_resource type="Script" path="res://scenes/cave_entrance.gd" id="1_cave"]
+[ext_resource type="PackedScene" uid="uid://cn4pmjmo1lis5" path="res://Cenas/player.tscn" id="2_player"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(1000, 50)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2"]
+size = Vector2(100, 100)
+
+[node name="Cave_Entrance" type="Node2D"]
+script = ExtResource("1_cave")
+
+[node name="player" parent="." instance=ExtResource("2_player")]
+position = Vector2(100, 300)
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(0, 400)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="ExitArea" type="Area2D" parent="."]
+position = Vector2(800, 300)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="ExitArea"]
+shape = SubResource("RectangleShape2D_2")
+
+[node name="CaveEntrance" type="Sprite2D" parent="."]
+position = Vector2(750, 250)
+scale = Vector2(3, 3)
+
+[node name="Darkness" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.3)

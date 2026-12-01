@@ -1,0 +1,80 @@
+[gd_scene load_steps=11 format=3 uid="uid://25shr0xvhf76"]
+
+[ext_resource type="Texture2D" uid="uid://dtrt17nfr318r" path="res://ChatGPT Image 6_03_2026, 13_21_35.png" id="1_up23t"]
+[ext_resource type="PackedScene" uid="uid://cn4pmjmo1lis5" path="res://Cenas/player.tscn" id="2_1t0xq"]
+[ext_resource type="Script" path="res://CasadoA.gd" id="3_1p3sd"]
+[ext_resource type="Script" path="res://porta_casadoA_para_quarto.gd" id="4_6y2r3"]
+[ext_resource type="Script" path="res://PortaParafora.gd" id="4_556cl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sfagg"]
+size = Vector2(284, 8.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0td10"]
+size = Vector2(6, 130.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pj12e"]
+size = Vector2(19, 151)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cxfhm"]
+size = Vector2(20, 94)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_porta"]
+size = Vector2(20, 80)
+
+[node name="Node2D3" type="Node2D"]
+script = ExtResource("3_1p3sd")
+
+[node name="chão" type="StaticBody2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="chão"]
+position = Vector2(-186, 600.692)
+scale = Vector2(0.1875, 0.159555)
+texture = ExtResource("1_up23t")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="chão"]
+position = Vector2(-183, 666)
+shape = SubResource("RectangleShape2D_sfagg")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="chão"]
+position = Vector2(-327, 617)
+shape = SubResource("RectangleShape2D_0td10")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="chão"]
+position = Vector2(-36, 599)
+shape = SubResource("RectangleShape2D_pj12e")
+
+[node name="player" parent="." instance=ExtResource("2_1t0xq")]
+position = Vector2(-186, 640)
+scale = Vector2(1.3, 1.3)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(-186, 600)
+zoom = Vector2(4, 4)
+
+[node name="SpawnFromFora" type="Marker2D" parent="."]
+position = Vector2(-61, 637)
+
+[node name="SpawnFromQuarto" type="Marker2D" parent="."]
+position = Vector2(-279, 638)
+
+[node name="SpawnBossDeath" type="Marker2D" parent="."]
+position = Vector2(-160, 638)
+
+[node name="PortaParafora" type="Area2D" parent="."]
+position = Vector2(-40.5, 598.5)
+script = ExtResource("4_556cl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PortaParafora"]
+position = Vector2(1.5, 26.5)
+shape = SubResource("RectangleShape2D_cxfhm")
+
+[node name="PortaParaQuarto" type="Area2D" parent="."]
+position = Vector2(-103, 631)
+script = ExtResource("4_6y2r3")
+
+[node name="CollisionShape2D_porta" type="CollisionShape2D" parent="PortaParaQuarto"]
+position = Vector2(-211, 1)
+shape = SubResource("RectangleShape2D_porta")
+
+[connection signal="body_entered" from="PortaParafora" to="PortaParafora" method="_on_body_entered"]
+[connection signal="body_entered" from="PortaParaQuarto" to="PortaParaQuarto" method="_on_body_entered"]

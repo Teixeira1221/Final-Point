@@ -1,0 +1,73 @@
+[gd_scene load_steps=9 format=3 uid="uid://bvxqy1n8k2r8"]
+
+[ext_resource type="Script" path="res://scenes/boss_arena_final_fake.gd" id="1_fake"]
+[ext_resource type="PackedScene" uid="uid://cn4pmjmo1lis5" path="res://Cenas/player.tscn" id="2_player"]
+[ext_resource type="Texture2D" uid="uid://n4jvi7xdmmci" path="res://ChatGPT Image 11_04_2026, 12_57_41.png" id="2_prw1w"]
+[ext_resource type="Texture2D" uid="uid://bjdj1j1dms86m" path="res://asdadsd.png" id="4_jg0i8"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_trigger"]
+radius = 81.0555
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(712, 19)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8lx3h"]
+size = Vector2(26.5, 160.25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y50fk"]
+size = Vector2(27, 160.5)
+
+[node name="Boss_Arena_Final_Fake" type="Node2D"]
+script = ExtResource("1_fake")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(67.5, 213.5)
+scale = Vector2(0.505859, 0.416992)
+texture = ExtResource("2_prw1w")
+
+[node name="player" parent="." instance=ExtResource("2_player")]
+position = Vector2(-252, 250)
+
+[node name="TriggerArea" type="Area2D" parent="."]
+position = Vector2(0, 250)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TriggerArea"]
+position = Vector2(65, -12)
+shape = SubResource("CircleShape2D_trigger")
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(0, 400)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+position = Vector2(88, -127)
+shape = SubResource("RectangleShape2D_1")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Ground"]
+position = Vector2(-282, -200.875)
+shape = SubResource("RectangleShape2D_8lx3h")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Ground"]
+position = Vector2(458, -201.75)
+shape = SubResource("RectangleShape2D_y50fk")
+
+[node name="TrueBossSpawn" type="Marker2D" parent="."]
+position = Vector2(202, -59)
+
+[node name="FinalArena" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.1, 0.05, 0.1, 0.8)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(73, 212)
+zoom = Vector2(1.53, 1.53)
+
+[node name="Asdadsd" type="Sprite2D" parent="."]
+position = Vector2(414, 255)
+scale = Vector2(0.316239, 0.338889)
+texture = ExtResource("4_jg0i8")
