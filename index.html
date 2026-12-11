@@ -6,6 +6,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FINAL POINT | Official Website</title>
 <meta name="description" content="Enter the world of FINAL POINT. An original 2D pixel art adventure.">
+<meta property="og:title" content="FINAL POINT · An original 2D pixel-art adventure">
+<meta property="og:description" content="Enter a world of letters and punctuation. Free download for Windows.">
+<meta property="og:image" content="https://github.com/user-attachments/assets/50c74bf5-a6b8-44da-b117-78be29ebefe4">
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&display=swap');
@@ -278,6 +281,35 @@ h2 {
   font-size: 11px;
 }
 
+.shot {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #ffffff18;
+  background: #130b0c;
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: transform .6s, filter .6s;
+  filter: saturate(.9);
+}
+
+.shot:hover img {
+  transform: scale(1.05);
+  filter: saturate(1.1);
+}
+
+.shot figcaption {
+  padding: 14px;
+  color: #b59c8d;
+  letter-spacing: 3px;
+  font-size: 11px;
+  text-align: center;
+}
+
 .gallery-placeholder span {
   font-size: 35px;
   color: #a52c35;
@@ -292,6 +324,15 @@ h2 {
   font-size: 11px;
   letter-spacing: 4px;
   margin-top: 25px;
+}
+
+.controls {
+  margin: 22px auto 0;
+  max-width: 720px;
+  color: #8d817a;
+  font-size: 12px;
+  letter-spacing: 1px;
+  line-height: 2;
 }
 
 footer {
@@ -408,18 +449,21 @@ footer strong { color: var(--gold); }
   <div class="divider"></div>
 
   <div class="gallery">
-    <div class="gallery-placeholder">
-      <span>✧</span>
-      GAMEPLAY SCREENSHOT
-    </div>
-    <div class="gallery-placeholder">
-      <span>⚔</span>
-      BOSS BATTLE
-    </div>
-    <div class="gallery-placeholder">
-      <span>◈</span>
-      GAME WORLD
-    </div>
+    <figure class="shot">
+      <img src="https://github.com/user-attachments/assets/71b550e3-c337-45c9-a04c-91ae2a141709"
+           alt="The final point exploring an enchanted forest" loading="lazy">
+      <figcaption>EXPLORATION</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="https://github.com/user-attachments/assets/57bd6078-69cb-4880-abba-65e079ef21d9"
+           alt="Boss battle against the comma in a lava cave" loading="lazy">
+      <figcaption>BOSS BATTLE</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="https://github.com/user-attachments/assets/50c74bf5-a6b8-44da-b117-78be29ebefe4"
+           alt="FINAL POINT main menu" loading="lazy">
+      <figcaption>MAIN MENU</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -433,12 +477,14 @@ footer strong { color: var(--gold); }
      href="https://github.com/Teixeira1221/Final-Point/releases/latest">
      DOWNLOAD FINAL POINT
   </a>
-  <div class="version">VERSION 1.0.0 · WINDOWS</div>
+  <div class="version">VERSION 1.0.0 · WINDOWS · FREE</div>
+  <p class="controls">A/D or ←/→ move · SPACE jump · LEFT CLICK attack · SHIFT dodge · E interact · Q use item · F inventory</p>
 </section>
 
 <footer>
   <strong>FINAL POINT</strong><br><br>
   AN ORIGINAL 2D ADVENTURE<br>
+  CREATED BY <a href="https://teixeira1221.github.io/developer-portfolio/" style="color:#c6a77b">GABRIEL TEIXEIRA</a><br>
   © 2026 · ALL RIGHTS RESERVED
 </footer>
 
